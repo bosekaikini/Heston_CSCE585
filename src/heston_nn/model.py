@@ -20,7 +20,7 @@ class Surrogate(nn.Module):
     def __init__(self, width: int = 256, depth: int = 4, activation: str = "silu",
                  y_mean: float = 0.3, y_std: float = 0.1, box: Box = DEFAULT_BOX):
         super().__init__()
-        acts = {"silu": nn.SiLU, "tanh": nn.Tanh, "gelu": nn.GELU, "softplus": nn.Softplus}
+        acts = {"silu": nn.SiLU, "relu": nn.ReLU, "tanh": nn.Tanh, "gelu": nn.GELU, "softplus": nn.Softplus}
         layers, d_in = [], 7
         for _ in range(depth):
             layers += [nn.Linear(d_in, width), acts[activation]()]
